@@ -1,4 +1,5 @@
 const finalExamStudyMaterials = [
+    { title: "Slides", url: "https://docs.google.com/presentation/d/18QGCdGWIedSVcSEI0tXgMHQLx5p8heap/edit?usp=sharing&ouid=113376576186080604800&rtpof=true&sd=true", draft: 0 },
     { title: "Final Exam Study Guide", url: "/activities/final-study-guide", draft: 0 },
     { title: "Sample Final Exam (with answer key)", url: "/activities/sample-final-exam", draft: 0 },
     { title: "React 101", url: "/resources/react-101", draft: 0 },
