@@ -101,23 +101,119 @@ export default function MarkdownContent({ content, className }: MarkdownContentP
     };
   }, [content]);
 
-  // Play / replay buttons for the animated git diagrams
+  // Interactive git diagrams: Play/Replay buttons and click-a-commit file panels
   useEffect(() => {
     const root = contentRef.current;
     if (!root) return;
+
+    const showFiles = (commit: Element) => {
+      const figure = commit.closest('.git-anim-figure');
+      const panel = figure?.querySelector('.git-anim-files');
+      if (!figure || !panel) return;
+      // Ignore commits that have not appeared yet in the animation
+      const fade = commit.parentElement;
+      if (fade && parseFloat(getComputedStyle(fade).opacity) < 0.5) return;
+      const wasSelected = commit.classList.contains('ga-selected');
+      figure.querySelectorAll('.ga-selected').forEach((el) => el.classList.remove('ga-selected'));
+      panel.textContent = '';
+      if (wasSelected) return;
+      commit.classList.add('ga-selected');
+
+      const name = commit.getAttribute('data-commit') ?? '';
+      const parent = commit.getAttribute('data-parent');
+      const note = commit.getAttribute('data-note');
+      const heading = document.createElement('div');
+      const strong = document.createElement('strong');
+      strong.textContent = 'Commit ' + name;
+      heading.append(strong, parent ? ' (parent: ' + parent + ')' : ' (no parent)', ' points to a snapshot of every file:');
+      const table = document.createElement('table');
+      const head = table.createTHead().insertRow();
+      ['File', 'Blob in .git', 'Compared to parent'].forEach((t) => {
+        const th = document.createElement('th');
+        th.textContent = t;
+        head.appendChild(th);
+      });
+      const labels: Record<string, string> = { new: 'added', modified: 'changed: new blob', conflict: 'conflict: you resolved it, new blob', same: 'unchanged: reuses parent’s blob' };
+      const body = table.createTBody();
+      (commit.getAttribute('data-files') ?? '').split('|').forEach((entry) => {
+        const [file, blob, status] = entry.split(':');
+        const row = body.insertRow();
+        row.className = status === 'same' ? 'gaf-same' : status === 'conflict' ? 'gaf-conflict' : 'gaf-modified';
+        [file, blob, labels[status] ?? status].forEach((t) => {
+          row.insertCell().textContent = t;
+        });
+      });
+      panel.append(heading, table);
+      if (note) {
+        const p = document.createElement('p');
+        p.className = 'gaf-note';
+        p.textContent = note;
+        panel.appendChild(p);
+      }
+    };
+
+    const labels: Record<string, string> = { idle: 'Play animation', paused: 'Resume animation', playing: 'Pause animation', finished: 'Replay animation' };
+    const setState = (figure: HTMLElement, state: string) => {
+      figure.dataset.gaState = state;
+      const button = figure.querySelector('.git-anim-btn') as HTMLButtonElement | null;
+      if (button) {
+        button.setAttribute('aria-label', labels[state]);
+        button.title = labels[state];
+      }
+    };
+
     const handleClick = (event: Event) => {
-      const button = (event.target as HTMLElement).closest('.git-anim-btn') as HTMLButtonElement | null;
+      const target = event.target as HTMLElement;
+      const commit = target.closest('.ga-commit');
+      if (commit) {
+        showFiles(commit);
+        return;
+      }
+      const button = target.closest('.git-anim-btn') as HTMLButtonElement | null;
       if (!button) return;
-      const figure = button.closest('.git-anim-figure');
+      const figure = button.closest('.git-anim-figure') as HTMLElement | null;
       const svg = figure?.querySelector('svg');
       if (!figure || !svg) return;
-      // Replacing the SVG with a clone restarts every CSS animation inside it
+      const state = figure.dataset.gaState || 'idle';
+      if (state === 'playing') {
+        figure.classList.add('ga-paused');
+        setState(figure, 'paused');
+        return;
+      }
+      if (state === 'paused') {
+        figure.classList.remove('ga-paused');
+        setState(figure, 'playing');
+        return;
+      }
+      // idle or finished: replacing the SVG with a clone restarts every CSS animation inside it
       svg.replaceWith(svg.cloneNode(true));
+      const panel = figure.querySelector('.git-anim-files');
+      if (panel) panel.textContent = '';
+      figure.querySelectorAll('.ga-selected').forEach((el) => el.classList.remove('ga-selected'));
+      figure.classList.remove('ga-paused');
       figure.classList.add('ga-playing');
-      button.textContent = '↻ Replay';
+      setState(figure, 'playing');
+    };
+    const handleAnimationEnd = (event: Event) => {
+      const figure = (event.target as HTMLElement).closest?.('.git-anim-figure') as HTMLElement | null;
+      if (figure && figure.dataset.gaState === 'playing') setState(figure, 'finished');
+    };
+    const handleKey = (event: Event) => {
+      const e = event as KeyboardEvent;
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const commit = (e.target as HTMLElement).closest('.ga-commit');
+      if (!commit) return;
+      e.preventDefault();
+      showFiles(commit);
     };
     root.addEventListener('click', handleClick);
-    return () => root.removeEventListener('click', handleClick);
+    root.addEventListener('keydown', handleKey);
+    root.addEventListener('animationend', handleAnimationEnd);
+    return () => {
+      root.removeEventListener('animationend', handleAnimationEnd);
+      root.removeEventListener('click', handleClick);
+      root.removeEventListener('keydown', handleKey);
+    };
   }, [content]);
 
   // Add copy buttons to code blocks
