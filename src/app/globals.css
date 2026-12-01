@@ -1540,3 +1540,75 @@ blockquote.practice,
   background-color: #38bdf8; /* sky-400 */
   color: #082f49; /* sky-950 */
 }
+
+/* Animated git history diagrams (final study guide) */
+.git-anim-figure { margin: 1rem 0 1.5rem; padding: 1rem; border: 2px solid #cbd5e1; border-radius: 12px; background: #ffffff; }
+.dark .git-anim-figure { border-color: #374151; background: #111827; }
+.git-anim-figure figcaption { font-size: 0.9rem; text-align: center; margin-top: 0.25rem; }
+.git-anim {
+  --ga-node: #dbeafe; --ga-new: #bbf7d0; --ga-stroke: #1e3a8a; --ga-text: #111827;
+  --ga-box: #f3f4f6; --ga-box-stroke: #6b7280; --ga-ptr: #fef3c7; --ga-ptr-stroke: #b45309;
+  width: 100%; max-width: 760px; height: auto; display: block; margin: 0 auto;
+}
+.dark .git-anim {
+  --ga-node: #1e3a8a; --ga-new: #166534; --ga-stroke: #93c5fd; --ga-text: #f3f4f6;
+  --ga-box: #1f2937; --ga-box-stroke: #6b7280; --ga-ptr: #78350f; --ga-ptr-stroke: #fbbf24;
+}
+.git-anim * { transform-box: view-box; }
+.git-anim .ga-node { fill: var(--ga-node); stroke: var(--ga-stroke); stroke-width: 2; }
+.git-anim .ga-node.ga-new { fill: var(--ga-new); }
+.git-anim .ga-letter { fill: var(--ga-text); font-weight: 700; font-family: inherit; text-anchor: middle; dominant-baseline: central; }
+.git-anim .ga-edge { stroke: var(--ga-text); stroke-width: 2; }
+.git-anim .ga-arrowhead { fill: var(--ga-text); }
+.git-anim .ga-box { fill: var(--ga-box); stroke: var(--ga-box-stroke); stroke-width: 1.5; }
+.git-anim .ga-box-label { fill: var(--ga-text); font-size: 13px; }
+.git-anim .ga-ptr { fill: var(--ga-ptr); stroke: var(--ga-ptr-stroke); stroke-width: 1.5; }
+.git-anim .ga-ptr-text { fill: var(--ga-text); font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.git-anim .ga-cap { fill: var(--ga-text); font-size: 17px; text-anchor: middle; }
+
+.git-anim [class*="ga-from"], .git-anim [class*="ga-only"], .git-anim .ga-dim4, .git-anim [class*="ga-slide"] {
+  animation-duration: 16s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; animation-fill-mode: both;
+}
+.git-anim .ga-from2 { animation-name: ga-from2; } .git-anim .ga-from3 { animation-name: ga-from3; }
+.git-anim .ga-from4 { animation-name: ga-from4; } .git-anim .ga-from5 { animation-name: ga-from5; }
+.git-anim .ga-only1 { animation-name: ga-only1; } .git-anim .ga-only2 { animation-name: ga-only2; }
+.git-anim .ga-only3 { animation-name: ga-only3; } .git-anim .ga-only4 { animation-name: ga-only4; }
+.git-anim .ga-dim4 { animation-name: ga-dim4; }
+.git-anim .ga-slide3 { animation-name: ga-slide3; } .git-anim .ga-slide4 { animation-name: ga-slide4; }
+.git-anim .ga-slide5 { animation-name: ga-slide5; }
+
+@keyframes ga-from2 { 0%, 19% { opacity: 0; } 22%, 100% { opacity: 1; } }
+@keyframes ga-from3 { 0%, 39% { opacity: 0; } 42%, 100% { opacity: 1; } }
+@keyframes ga-from4 { 0%, 59% { opacity: 0; } 62%, 100% { opacity: 1; } }
+@keyframes ga-from5 { 0%, 79% { opacity: 0; } 82%, 100% { opacity: 1; } }
+@keyframes ga-only1 { 0%, 18% { opacity: 1; } 21%, 100% { opacity: 0; } }
+@keyframes ga-only2 { 0%, 18% { opacity: 0; } 21%, 38% { opacity: 1; } 41%, 100% { opacity: 0; } }
+@keyframes ga-only3 { 0%, 38% { opacity: 0; } 41%, 58% { opacity: 1; } 61%, 100% { opacity: 0; } }
+@keyframes ga-only4 { 0%, 58% { opacity: 0; } 61%, 78% { opacity: 1; } 81%, 100% { opacity: 0; } }
+@keyframes ga-dim4 { 0%, 59% { opacity: 1; } 65%, 100% { opacity: 0.3; } }
+@keyframes ga-slide3 { 0%, 41% { transform: translate(0, 0); } 52%, 100% { transform: translate(var(--dx), var(--dy, 0px)); } }
+@keyframes ga-slide4 { 0%, 61% { transform: translate(0, 0); } 72%, 100% { transform: translate(var(--dx), var(--dy, 0px)); } }
+@keyframes ga-slide5 { 0%, 81% { transform: translate(0, 0); } 92%, 100% { transform: translate(var(--dx), var(--dy, 0px)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .git-anim-btn { display: none; }
+  .git-anim [class*="ga-from"], .git-anim [class*="ga-only"], .git-anim .ga-dim4, .git-anim [class*="ga-slide"] { animation: none; }
+  .git-anim [class*="ga-only"] { display: none; }
+  .git-anim [class*="ga-slide"] { transform: translate(var(--dx), var(--dy, 0px)); }
+  .git-anim .ga-dim4 { opacity: 0.3; }
+}
+
+/* Play button: idle = paused on the first frame; playing = run once and hold the final state */
+.git-anim-figure:not(.ga-playing) .git-anim :is([class*="ga-from"], [class*="ga-only"], .ga-dim4, [class*="ga-slide"]) {
+  animation-play-state: paused; animation-delay: -0.5s;
+}
+.git-anim-figure.ga-playing .git-anim :is([class*="ga-from"], [class*="ga-only"], .ga-dim4, [class*="ga-slide"]) {
+  animation-iteration-count: 1; animation-delay: 0s;
+}
+.git-anim-btn {
+  display: block; margin: 0.5rem auto 0; padding: 0.35rem 1rem; border-radius: 9999px; cursor: pointer;
+  font-size: 0.9rem; font-weight: 600; border: 1.5px solid #1e3a8a; background: #dbeafe; color: #1e3a8a;
+}
+.git-anim-btn:hover { background: #bfdbfe; }
+.dark .git-anim-btn { border-color: #93c5fd; background: #1e3a8a; color: #f3f4f6; }
+.dark .git-anim-btn:hover { background: #1e40af; }

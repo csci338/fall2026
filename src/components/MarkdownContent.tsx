@@ -101,6 +101,25 @@ export default function MarkdownContent({ content, className }: MarkdownContentP
     };
   }, [content]);
 
+  // Play / replay buttons for the animated git diagrams
+  useEffect(() => {
+    const root = contentRef.current;
+    if (!root) return;
+    const handleClick = (event: Event) => {
+      const button = (event.target as HTMLElement).closest('.git-anim-btn') as HTMLButtonElement | null;
+      if (!button) return;
+      const figure = button.closest('.git-anim-figure');
+      const svg = figure?.querySelector('svg');
+      if (!figure || !svg) return;
+      // Replacing the SVG with a clone restarts every CSS animation inside it
+      svg.replaceWith(svg.cloneNode(true));
+      figure.classList.add('ga-playing');
+      button.textContent = '↻ Replay';
+    };
+    root.addEventListener('click', handleClick);
+    return () => root.removeEventListener('click', handleClick);
+  }, [content]);
+
   // Add copy buttons to code blocks
   useEffect(() => {
     if (!contentRef.current) return;
