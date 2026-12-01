@@ -4,7 +4,7 @@ type: project
 num: 2
 draft: 0
 assigned_date: 2026-11-19
-due_date: 2026-12-04
+due_date: 2026-12-09
 heading_max_level: 3
 points: 100
 ---
