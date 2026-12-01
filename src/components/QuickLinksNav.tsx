@@ -31,7 +31,9 @@ interface ReadingData {
   url?: string;
 }
 
-export default async function QuickLinksNav() {
+export type { ResourceData as QuickLinkData };
+
+export function getQuickLinks(): ResourceData[] {
   // Get all resource files from content/resources directory
   const allResources = getAllPosts('resources');
   
@@ -79,6 +81,15 @@ export default async function QuickLinksNav() {
       featuredOrder: activity.featured_quicklink_order,
       section: 'activities' as const,
     }));
+
+  const featuredOrder = (link: ResourceData) =>
+    (link.featured ? link.featuredOrder : undefined) ?? Number.MAX_SAFE_INTEGER;
+  return [...quickLinkResources, ...quickLinkActivities]
+    .sort((a, b) => featuredOrder(a) - featuredOrder(b));
+}
+
+export default async function QuickLinksNav() {
+  const quickLinks = getQuickLinks();
 
   // Get all assignment files from content/assignments directory
   const assignmentIds = getAllPostIds('assignments');
@@ -215,11 +226,6 @@ export default async function QuickLinksNav() {
   });
 
   // Pass all data to client - filtering will happen client-side
-  const featuredOrder = (link: ResourceData) =>
-    (link.featured ? link.featuredOrder : undefined) ?? Number.MAX_SAFE_INTEGER;
-  const quickLinks = [...quickLinkResources, ...quickLinkActivities]
-    .sort((a, b) => featuredOrder(a) - featuredOrder(b));
-
   return <QuickLinksNavClient resources={quickLinks} assignments={allAssignments} readings={allReadings} topics={topics} />;
 }
 

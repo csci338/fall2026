@@ -3,6 +3,7 @@ import { generateStaticParamsForContentType, validatePostForRender } from '@/lib
 import PageHeader from '@/components/PageHeader';
 import MarkdownContent from '@/components/MarkdownContent';
 import ResourcesNav from '@/components/ResourcesNav';
+import { getQuickLinks } from '@/components/QuickLinksNav';
 import ResourceQuizzesWrapper from '@/components/ResourceQuizzesWrapper';
 import ContentLayout from '@/components/ContentLayout';
 import { notFound } from 'next/navigation';
@@ -87,7 +88,7 @@ export default async function ResourcePage({ params }: PageProps) {
     return (
       <ContentLayout
         variant="resources-detail"
-        leftNav={<ResourcesNav resourcePages={resourcePages} />}
+        leftNav={<ResourcesNav resourcePages={resourcePages} quickLinks={getQuickLinks()} />}
         showToc={toc !== false}
         tocMaxLevel={heading_max_level || 2}
       >

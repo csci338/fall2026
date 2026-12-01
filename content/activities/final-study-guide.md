@@ -50,6 +50,8 @@ The final exam is **Tuesday, December 8, at 8:00 AM**. Use Project 2 to connect 
 12. **Integration and deployment** <a class="badge" href="/assignments/project02">Project 2</a>\
     How do Compose, GitHub Actions, and Railway support development and deployment?
 
+<div data-react-component="FullStackFlowDiagram"></div>
+
 ---
 
 {% collapsible closed %}
@@ -98,6 +100,10 @@ A teammate set up their development environment through menus and cannot remembe
 ### What to practice
 
 Redo the navigation, search, move/copy, and bash-script exercises from Lab 1 without notes. Take the command-line quiz.
+
+### Quizzes
+
+<div data-react-component="QuizButtons" data-props='{"quizzes":["lab01"]}'></div>
 
 ---
 
@@ -151,6 +157,10 @@ A compiled `ContainsPair.class` file was committed, and teammates now get merge 
 
 Walk through the whole clone, branch, commit, push, PR flow from a blank folder, saying what each command does.
 
+### Quizzes
+
+<div data-react-component="QuizButtons" data-props='{"quizzes":["lab02"]}'></div>
+
 ---
 
 {% collapsible closed %}
@@ -191,42 +201,21 @@ Two teammates edited the same line of `README.md` on separate branches. The seco
 - `git diff` shows unstaged changes. `git diff --staged` shows what is staged and will be in the next commit.
 </details>
 
-### Visualize it: fast-forward, merge commit, and rebase
+### Visualizing fast-forward, merge commit, and rebase
 
-Each arrow points from a commit to its parent. Press Play to watch how history changes in each case. Green circles are new commits. **Click any commit** to see which files it points to: each commit stores a snapshot of all four files (as blobs in `.git`), reusing the parent's blob for any file that did not change.
+<div data-react-component="FastForwardDiagram"></div>
 
-#### Fast-forward: Only possible when main has no commits your branch lacks.
+<div data-react-component="MergeCommitDiagram"></div>
 
-<figure class="git-anim-figure">
-<svg class="git-anim" style="--ga-dur:16s" viewBox="0 0 760 270" role="img" aria-label="Animation of a fast-forward: the main arrow is repointed from commit C to commit X, then the main box moves next to X" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ga-arrow-ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ga-arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs><g><rect class="ga-box" x="295" y="65" width="270" height="90" rx="8"/><g class="ga-fade "><g class="ga-commit" tabindex="0" role="button" aria-label="Commit A: show files" data-commit="A" data-parent="" data-files="file1.py:437099c:new|file2.py:9bb9757:new|file3.py:c2e3d1e:new|file4.py:a1fe355:new" data-note="Initial commit: every file is stored as a blob for the first time."><circle class="ga-ring-sel" cx="45" cy="110" r="29"/><circle class="ga-node" cx="45" cy="110" r="24"/><text class="ga-letter" x="45" y="110" style="font-size:24px">A</text></g></g><g class="ga-fade "><g class="ga-commit" tabindex="0" role="button" aria-label="Commit B: show files" data-commit="B" data-parent="A" data-files="file1.py:c750b5b:modified|file2.py:9bb9757:same|file3.py:c2e3d1e:same|file4.py:a1fe355:same" data-note=""><circle class="ga-ring-sel" cx="135" cy="110" r="29"/><circle class="ga-node" cx="135" cy="110" r="24"/><text class="ga-letter" x="135" y="110" style="font-size:24px">B</text></g></g><g class="ga-fade "><g class="ga-commit" tabindex="0" role="button" aria-label="Commit C: show files" data-commit="C" data-parent="B" data-files="file1.py:c750b5b:same|file2.py:524c572:modified|file3.py:c2e3d1e:same|file4.py:a1fe355:same" data-note=""><circle class="ga-ring-sel" cx="225" cy="110" r="29"/><circle class="ga-node" cx="225" cy="110" r="24"/><text class="ga-letter" x="225" y="110" style="font-size:24px">C</text></g></g><g class="ga-fade "><g class="ga-commit" tabindex="0" role="button" aria-label="Commit Z: show files" data-commit="Z" data-parent="C" data-files="file1.py:e4c3218:modified|file2.py:524c572:same|file3.py:c2e3d1e:same|file4.py:a1fe355:same" data-note=""><circle class="ga-ring-sel" cx="335" cy="110" r="29"/><circle class="ga-node" cx="335" cy="110" r="24"/><text class="ga-letter" x="335" y="110" style="font-size:24px">Z</text></g></g><g class="ga-fade "><g class="ga-commit" tabindex="0" role="button" aria-label="Commit Y: show files" data-commit="Y" data-parent="Z" data-files="file1.py:e4c3218:same|file2.py:8aa41b4:modified|file3.py:9498b0b:modified|file4.py:a1fe355:same" data-note=""><circle class="ga-ring-sel" cx="425" cy="110" r="29"/><circle class="ga-node" cx="425" cy="110" r="24"/><text class="ga-letter" x="425" y="110" style="font-size:24px">Y</text></g></g><g class="ga-fade "><g class="ga-commit" tabindex="0" role="button" aria-label="Commit X: show files" data-commit="X" data-parent="Y" data-files="file1.py:e4c3218:same|file2.py:8aa41b4:same|file3.py:9498b0b:same|file4.py:bf09a7e:modified" data-note=""><circle class="ga-ring-sel" cx="515" cy="110" r="29"/><circle class="ga-node" cx="515" cy="110" r="24"/><text class="ga-letter" x="515" y="110" style="font-size:24px">X</text></g></g><line class="ga-edge " x1="110.0" y1="110.0" x2="72.0" y2="110.0" marker-end="url(#ga-arrow-ff)"/><line class="ga-edge " x1="200.0" y1="110.0" x2="162.0" y2="110.0" marker-end="url(#ga-arrow-ff)"/><line class="ga-edge " x1="310.0" y1="110.0" x2="252.0" y2="110.0" marker-end="url(#ga-arrow-ff)"/><line class="ga-edge " x1="400.0" y1="110.0" x2="362.0" y2="110.0" marker-end="url(#ga-arrow-ff)"/><line class="ga-edge " x1="490.0" y1="110.0" x2="452.0" y2="110.0" marker-end="url(#ga-arrow-ff)"/><g transform="translate(515,110)"><g class="ga-static"><line class="ga-edge" x1="64" y1="0" x2="27" y2="0" marker-end="url(#ga-arrow-ff)"/><rect class="ga-ptr ga-ptr-branch" x="64" y="-12" width="118" height="24" rx="12"/><text class="ga-ptr-text" x="123" y="0">feature-branch</text></g></g><line class="ga-edge ga-out3 gx" x1="225" y1="193" x2="225" y2="137" marker-end="url(#ga-arrow-ff)"/><g class="ga-from3 gx"><g transform="translate(515,110)"><g class="ga-ffrot gx"><line class="ga-edge ga-ffshaft gx" x1="27" y1="0" x2="700" y2="0"/><polygon class="ga-arrowhead" points="25.6,0 39.6,-7 39.6,7"/></g></g></g><g transform="translate(225,205)"><g class="ga-ffmove gx"><rect class="ga-ptr" x="-30" y="-12" width="60" height="24" rx="12"/><text class="ga-ptr-text" x="0" y="0">main</text></g></g><text class="ga-cap ga-only1 gx" x="380.0" y="255">Start: main points at C. Your branch has 3 more commits: Z, Y, X.</text><text class="ga-cap ga-only2 gx" x="380.0" y="255">Nobody else touched main, so C is still an ancestor of X.</text><text class="ga-cap ga-only3 gx" x="380.0" y="255">Step 1: repoint main’s arrow from C to X. The arrow stays attached to main.</text><text class="ga-cap ga-from4 gx" x="380.0" y="255">Step 2: the main box moves next to X. No new commits were created!</text></g></svg>
-<div class="git-anim-files" aria-live="polite"></div>
-<button type="button" class="git-anim-btn" aria-label="Play animation" title="Play animation"><svg class="gab-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="gab-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg><svg class="gab-replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg></button>
-</figure>
-
----
-
-#### Merge commit: Keeps both histories and adds a commit with two parents.
-
-<figure class="git-anim-figure">
-<svg class="git-anim" style="--ga-dur:16s" viewBox="0 0 760 315" role="img" aria-label="Animation of a merge commit joining main and a feature branch" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ga-arrow-merge" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ga-arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs><g><rect class="ga-box" x="300" y="25" width="270" height="90" rx="8"/><g class="ga-fade "><g class="ga-commit" tabindex="0" role="button" aria-label="Commit A: show files" data-commit="A" data-parent="" data-files="file1.py:437099c:new|file2.py:9bb9757:new|file3.py:c2e3d1e:new|file4.py:a1fe355:new" data-note="Initial commit: every file is stored as a blob for the first time."><circle class="ga-ring-sel" cx="45" cy="190" r="29"/><circle class="ga-node" cx="45" cy="190" r="24"/><text class="ga-letter" x="45" y="190" style="font-size:24px">A</text></g></g><g class="ga-fade "><g class="ga-commit" tabindex="0" role="button" aria-label="Commit B: show files" data-commit="B" data-parent="A" data-files="file1.py:c750b5b:modified|file2.py:9bb9757:same|file3.py:c2e3d1e:same|file4.py:a1fe355:same" data-note=""><circle class="ga-ring-sel" cx="135" cy="190" r="29"/><circle class="ga-node" cx="135" cy="190" r="24"/><text class="ga-letter" x="135" y="190" style="font-size:24px">B</text></g></g><g class="ga-fade "><g class="ga-commit" tabindex="0" role="button" aria-label="Commit C: show files" data-commit="C" data-parent="B" data-files="file1.py:c750b5b:same|file2.py:524c572:modified|file3.py:c2e3d1e:same|file4.py:a1fe355:same" data-note=""><circle class="ga-ring-sel" cx="225" cy="190" r="29"/><circle class="ga-node" cx="225" cy="190" r="24"/><text class="ga-letter" x="225" y="190" style="font-size:24px">C</text></g></g><g class="ga-fade "><g class="ga-commit" tabindex="0" role="button" aria-label="Commit D: show files" data-commit="D" data-parent="C" data-files="file1.py:c750b5b:same|file2.py:524c572:same|file3.py:4fa86d5:modified|file4.py:a1fe355:same" data-note=""><circle class="ga-ring-sel" cx="315" cy="190" r="29"/><circle class="ga-node" cx="315" cy="190" r="24"/><text class="ga-letter" x="315" y="190" style="font-size:24px">D</text></g></g><g class="ga-fade "><g class="ga-commit" tabindex="0" role="button" aria-label="Commit Z: show files" data-commit="Z" data-parent="C" data-files="file1.py:e4c3218:modified|file2.py:524c572:same|file3.py:c2e3d1e:same|file4.py:a1fe355:same" data-note=""><circle class="ga-ring-sel" cx="340" cy="70" r="29"/><circle class="ga-node" cx="340" cy="70" r="24"/><text class="ga-letter" x="340" y="70" style="font-size:24px">Z</text></g></g><g class="ga-fade "><g class="ga-commit" tabindex="0" role="button" aria-label="Commit Y: show files" data-commit="Y" data-parent="Z" data-files="file1.py:e4c3218:same|file2.py:8aa41b4:modified|file3.py:9498b0b:modified|file4.py:a1fe355:same" data-note=""><circle class="ga-ring-sel" cx="430" cy="70" r="29"/><circle class="ga-node" cx="430" cy="70" r="24"/><text class="ga-letter" x="430" y="70" style="font-size:24px">Y</text></g></g><g class="ga-fade "><g class="ga-commit" tabindex="0" role="button" aria-label="Commit X: show files" data-commit="X" data-parent="Y" data-files="file1.py:e4c3218:same|file2.py:8aa41b4:same|file3.py:9498b0b:same|file4.py:bf09a7e:modified" data-note=""><circle class="ga-ring-sel" cx="520" cy="70" r="29"/><circle class="ga-node" cx="520" cy="70" r="24"/><text class="ga-letter" x="520" y="70" style="font-size:24px">X</text></g></g><line class="ga-edge " x1="110.0" y1="190.0" x2="72.0" y2="190.0" marker-end="url(#ga-arrow-merge)"/><line class="ga-edge " x1="200.0" y1="190.0" x2="162.0" y2="190.0" marker-end="url(#ga-arrow-merge)"/><line class="ga-edge " x1="290.0" y1="190.0" x2="252.0" y2="190.0" marker-end="url(#ga-arrow-merge)"/><line class="ga-edge " x1="322.7" y1="88.0" x2="243.7" y2="170.5" marker-end="url(#ga-arrow-merge)"/><line class="ga-edge " x1="405.0" y1="70.0" x2="367.0" y2="70.0" marker-end="url(#ga-arrow-merge)"/><line class="ga-edge " x1="495.0" y1="70.0" x2="457.0" y2="70.0" marker-end="url(#ga-arrow-merge)"/><g class="ga-from3 gx"><line class="ga-edge " x1="535.0" y1="190.0" x2="342.0" y2="190.0" marker-end="url(#ga-arrow-merge)"/><line class="ga-edge " x1="552.1" y1="166.3" x2="528.5" y2="95.6" marker-end="url(#ga-arrow-merge)"/></g><g class="ga-fade ga-from3 gx"><g class="ga-commit" tabindex="0" role="button" aria-label="Commit Merge: show files" data-commit="Merge" data-parent="D, X" data-files="file1.py:e4c3218:modified|file2.py:8aa41b4:modified|file3.py:89fcfd2:conflict|file4.py:bf09a7e:modified" data-note="A merge commit has two parents (D and X). A clean merge adds no changes of its own, but here D and Y both changed file3.py, so git reported a conflict. The merge commit records your resolution: a new file3.py blob."><circle class="ga-ring-sel" cx="560" cy="190" r="29"/><circle class="ga-node ga-new" cx="560" cy="190" r="24"/><text class="ga-letter" x="560" y="190" style="font-size:12px">Merge</text></g></g><g class="ga-from3 gx"><rect class="ga-conflict" x="592" y="178" width="152" height="24" rx="12"/><text class="ga-conflict-text" x="668" y="190">⚠ conflict in file3.py</text></g><g transform="translate(520,70)"><g class="ga-static"><line class="ga-edge" x1="64" y1="0" x2="27" y2="0" marker-end="url(#ga-arrow-merge)"/><rect class="ga-ptr ga-ptr-branch" x="64" y="-12" width="118" height="24" rx="12"/><text class="ga-ptr-text" x="123" y="0">feature-branch</text></g></g><line class="ga-edge ga-out4 gx" x1="315" y1="236" x2="315" y2="217" marker-end="url(#ga-arrow-merge)"/><g class="ga-from4 gx"><g transform="translate(560,190)"><g class="ga-mgrot gx"><line class="ga-edge ga-mgshaft gx" x1="27" y1="0" x2="700" y2="0"/><polygon class="ga-arrowhead" points="25.6,0 39.6,-7 39.6,7"/></g></g></g><g transform="translate(315,248)"><g class="ga-mgmove gx"><rect class="ga-ptr" x="-30" y="-12" width="60" height="24" rx="12"/><text class="ga-ptr-text" x="0" y="0">main</text></g></g><text class="ga-cap ga-only1 gx" x="380.0" y="297">Main moved ahead (D) while you were working on Z, Y, X.</text><text class="ga-cap ga-only2 gx" x="380.0" y="297">No fast-forward: D is not an ancestor of X. The histories have diverged.</text><text class="ga-cap ga-only3 gx" x="380.0" y="297">Conflict! D and Y both changed file3.py. You resolve it in the merge commit.</text><text class="ga-cap ga-from4 gx" x="380.0" y="297">Main moves to the merge commit, which records your resolution of file3.py.</text></g></svg>
-<div class="git-anim-files" aria-live="polite"></div>
-<button type="button" class="git-anim-btn" aria-label="Play animation" title="Play animation"><svg class="gab-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="gab-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg><svg class="gab-replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg></button>
-</figure>
-
----
-
-#### Rebase: Replays your commits on the new base, creating new commit IDs.
-
-<figure class="git-anim-figure">
-<svg class="git-anim" style="--ga-dur:22s" viewBox="0 0 800 385" role="img" aria-label="Animation of a rebase: each of three commits is copied on top of D, then main fast-forwards" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ga-arrow-rebase" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ga-arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs><g><g class="ga-dimlate gx"><rect class="ga-box" x="300" y="25" width="270" height="90" rx="8"/><g class="ga-fade "><g class="ga-commit" tabindex="0" role="button" aria-label="Commit Z: show files" data-commit="Z" data-parent="C" data-files="file1.py:e4c3218:modified|file2.py:524c572:same|file3.py:c2e3d1e:same|file4.py:a1fe355:same" data-note="Original commit (now abandoned by the rebase)."><circle class="ga-ring-sel" cx="340" cy="70" r="29"/><circle class="ga-node" cx="340" cy="70" r="24"/><text class="ga-letter" x="340" y="70" style="font-size:24px">Z</text></g></g><g class="ga-fade "><g class="ga-commit" tabindex="0" role="button" aria-label="Commit Y: show files" data-commit="Y" data-parent="Z" data-files="file1.py:e4c3218:same|file2.py:8aa41b4:modified|file3.py:9498b0b:modified|file4.py:a1fe355:same" data-note="Original commit (now abandoned by the rebase)."><circle class="ga-ring-sel" cx="430" cy="70" r="29"/><circle class="ga-node" cx="430" cy="70" r="24"/><text class="ga-letter" x="430" y="70" style="font-size:24px">Y</text></g></g><g class="ga-fade "><g class="ga-commit" tabindex="0" role="button" aria-label="Commit X: show files" data-commit="X" data-parent="Y" data-files="file1.py:e4c3218:same|file2.py:8aa41b4:same|file3.py:9498b0b:same|file4.py:bf09a7e:modified" data-note="Original commit (now abandoned by the rebase)."><circle class="ga-ring-sel" cx="520" cy="70" r="29"/><circle class="ga-node" cx="520" cy="70" r="24"/><text class="ga-letter" x="520" y="70" style="font-size:24px">X</text></g></g><line class="ga-edge " x1="325.1" y1="90.1" x2="241.1" y2="203.3" marker-end="url(#ga-arrow-rebase)"/><line class="ga-edge " x1="405.0" y1="70.0" x2="367.0" y2="70.0" marker-end="url(#ga-arrow-rebase)"/><line class="ga-edge " x1="495.0" y1="70.0" x2="457.0" y2="70.0" marker-end="url(#ga-arrow-rebase)"/></g><g class="ga-fade "><g class="ga-commit" tabindex="0" role="button" aria-label="Commit A: show files" data-commit="A" data-parent="" data-files="file1.py:437099c:new|file2.py:9bb9757:new|file3.py:c2e3d1e:new|file4.py:a1fe355:new" data-note="Initial commit: every file is stored as a blob for the first time."><circle class="ga-ring-sel" cx="45" cy="225" r="29"/><circle class="ga-node" cx="45" cy="225" r="24"/><text class="ga-letter" x="45" y="225" style="font-size:24px">A</text></g></g><g class="ga-fade "><g class="ga-commit" tabindex="0" role="button" aria-label="Commit B: show files" data-commit="B" data-parent="A" data-files="file1.py:c750b5b:modified|file2.py:9bb9757:same|file3.py:c2e3d1e:same|file4.py:a1fe355:same" data-note=""><circle class="ga-ring-sel" cx="135" cy="225" r="29"/><circle class="ga-node" cx="135" cy="225" r="24"/><text class="ga-letter" x="135" y="225" style="font-size:24px">B</text></g></g><g class="ga-fade "><g class="ga-commit" tabindex="0" role="button" aria-label="Commit C: show files" data-commit="C" data-parent="B" data-files="file1.py:c750b5b:same|file2.py:524c572:modified|file3.py:c2e3d1e:same|file4.py:a1fe355:same" data-note=""><circle class="ga-ring-sel" cx="225" cy="225" r="29"/><circle class="ga-node" cx="225" cy="225" r="24"/><text class="ga-letter" x="225" y="225" style="font-size:24px">C</text></g></g><g class="ga-fade "><g class="ga-commit" tabindex="0" role="button" aria-label="Commit D: show files" data-commit="D" data-parent="C" data-files="file1.py:c750b5b:same|file2.py:524c572:same|file3.py:4fa86d5:modified|file4.py:a1fe355:same" data-note=""><circle class="ga-ring-sel" cx="315" cy="225" r="29"/><circle class="ga-node" cx="315" cy="225" r="24"/><text class="ga-letter" x="315" y="225" style="font-size:24px">D</text></g></g><line class="ga-edge " x1="110.0" y1="225.0" x2="72.0" y2="225.0" marker-end="url(#ga-arrow-rebase)"/><line class="ga-edge " x1="200.0" y1="225.0" x2="162.0" y2="225.0" marker-end="url(#ga-arrow-rebase)"/><line class="ga-edge " x1="290.0" y1="225.0" x2="252.0" y2="225.0" marker-end="url(#ga-arrow-rebase)"/><circle class="ga-hl ga-only2 gx" cx="340" cy="70" r="30"/><circle class="ga-hl ga-hl-base ga-only2 gx" cx="315" cy="225" r="30"/><line class="ga-edge ga-trail ga-only2 gx" x1="349.7" y1="93.1" x2="394.6" y2="200.1" marker-end="url(#ga-arrow-rebase)"/><g transform="translate(340,70)"><g class="ga-fly2 gx" style="--dx:65px;--dy:155px"><circle class="ga-node ga-ghost" cx="0" cy="0" r="24"/><text class="ga-letter" x="0" y="0" style="font-size:24px">Z</text></g></g><g class="ga-land2 gx"><line class="ga-edge " x1="380.0" y1="225.0" x2="342.0" y2="225.0" marker-end="url(#ga-arrow-rebase)"/></g><g class="ga-fade ga-land2 gx"><g class="ga-commit" tabindex="0" role="button" aria-label="Commit Z′: show files" data-commit="Z′" data-parent="D" data-files="file1.py:e4c3218:modified|file2.py:524c572:same|file3.py:4fa86d5:same|file4.py:a1fe355:same" data-note="A copy of Z replayed on top of D: the same change to file1.py, but a new parent, so a new commit ID."><circle class="ga-ring-sel" cx="405" cy="225" r="29"/><circle class="ga-node ga-new" cx="405" cy="225" r="24"/><text class="ga-letter" x="405" y="225" style="font-size:24px">Z′</text></g></g><circle class="ga-hl ga-only3 gx" cx="430" cy="70" r="30"/><circle class="ga-hl ga-hl-base ga-only3 gx" cx="405" cy="225" r="30"/><line class="ga-edge ga-trail ga-only3 gx" x1="439.7" y1="93.1" x2="484.6" y2="200.1" marker-end="url(#ga-arrow-rebase)"/><g transform="translate(430,70)"><g class="ga-fly3 gx" style="--dx:65px;--dy:155px"><circle class="ga-node ga-ghost ga-ghost-conflict" cx="0" cy="0" r="24"/><text class="ga-letter" x="0" y="0" style="font-size:24px">Y</text></g></g><g class="ga-only3 gx"><rect class="ga-conflict" x="540" y="150" width="190" height="24" rx="12"/><text class="ga-conflict-text" x="635" y="162">⚠ conflict in file3.py: resolve it</text></g><g class="ga-land3 gx"><line class="ga-edge " x1="470.0" y1="225.0" x2="432.0" y2="225.0" marker-end="url(#ga-arrow-rebase)"/></g><g class="ga-fade ga-land3 gx"><g class="ga-commit" tabindex="0" role="button" aria-label="Commit Y′: show files" data-commit="Y′" data-parent="Z′" data-files="file1.py:e4c3218:same|file2.py:8aa41b4:modified|file3.py:a4a2fdf:conflict|file4.py:a1fe355:same" data-note="A copy of Y replayed on top of Z′. D also changed file3.py, so the replay hit a conflict. You resolve it, run git rebase --continue, and your resolution is recorded in this new commit."><circle class="ga-ring-sel" cx="495" cy="225" r="29"/><circle class="ga-node ga-new" cx="495" cy="225" r="24"/><text class="ga-letter" x="495" y="225" style="font-size:24px">Y′</text></g></g><g class="ga-land3 gx"><circle class="ga-conflict" cx="514" cy="206" r="9"/><text class="ga-conflict-text" x="514" y="206">!</text></g><circle class="ga-hl ga-only4 gx" cx="520" cy="70" r="30"/><circle class="ga-hl ga-hl-base ga-only4 gx" cx="495" cy="225" r="30"/><line class="ga-edge ga-trail ga-only4 gx" x1="529.7" y1="93.1" x2="574.6" y2="200.1" marker-end="url(#ga-arrow-rebase)"/><g transform="translate(520,70)"><g class="ga-fly4 gx" style="--dx:65px;--dy:155px"><circle class="ga-node ga-ghost" cx="0" cy="0" r="24"/><text class="ga-letter" x="0" y="0" style="font-size:24px">X</text></g></g><g class="ga-land4 gx"><line class="ga-edge " x1="560.0" y1="225.0" x2="522.0" y2="225.0" marker-end="url(#ga-arrow-rebase)"/></g><g class="ga-fade ga-land4 gx"><g class="ga-commit" tabindex="0" role="button" aria-label="Commit X′: show files" data-commit="X′" data-parent="Y′" data-files="file1.py:e4c3218:same|file2.py:8aa41b4:same|file3.py:a4a2fdf:same|file4.py:bf09a7e:modified" data-note="A copy of X replayed on top of Y′: same change, new commit ID."><circle class="ga-ring-sel" cx="585" cy="225" r="29"/><circle class="ga-node ga-new" cx="585" cy="225" r="24"/><text class="ga-letter" x="585" y="225" style="font-size:24px">X′</text></g></g><g transform="translate(520,70)"><g class="ga-slidelate gx" style="--dx:65px;--dy:155px"><line class="ga-edge" x1="64" y1="0" x2="27" y2="0" marker-end="url(#ga-arrow-rebase)"/><rect class="ga-ptr ga-ptr-branch" x="64" y="-12" width="118" height="24" rx="12"/><text class="ga-ptr-text" x="123" y="0">feature-branch</text></g></g><line class="ga-edge ga-out5 gx" x1="315" y1="306" x2="315" y2="252" marker-end="url(#ga-arrow-rebase)"/><g class="ga-from5 gx"><g transform="translate(585,225)"><g class="ga-rbrot gx"><line class="ga-edge ga-rbshaft gx" x1="27" y1="0" x2="700" y2="0"/><polygon class="ga-arrowhead" points="25.6,0 39.6,-7 39.6,7"/></g></g></g><g transform="translate(315,318)"><g class="ga-rbmove gx"><rect class="ga-ptr" x="-30" y="-12" width="60" height="24" rx="12"/><text class="ga-ptr-text" x="0" y="0">main</text></g></g><text class="ga-cap ga-only1 gx" x="400.0" y="365">Main moved ahead (D). Rebase will replay your 3 commits on top of D.</text><text class="ga-cap ga-only2 gx" x="400.0" y="365">Step 1 of 3: copy Z onto D. The copy, Z′, is a brand-new commit (new ID).</text><text class="ga-cap ga-only3 gx" x="400.0" y="365">Step 2 of 3: copy Y onto Z′. It conflicts with D on file3.py, so you resolve it.</text><text class="ga-cap ga-only4 gx" x="400.0" y="365">Step 3 of 3: copy X onto Y′. The original Z, Y, X are now abandoned.</text><text class="ga-cap ga-from5 gx" x="400.0" y="365">Fast-forward: main moves to X′. Straight line, no merge commit.</text></g></svg>
-<div class="git-anim-files" aria-live="polite"></div>
-<figcaption>Orange ring: the commit being copied. Blue ring: the commit it is copied onto.</figcaption>
-<button type="button" class="git-anim-btn" aria-label="Play animation" title="Play animation"><svg class="gab-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="gab-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg><svg class="gab-replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg></button>
-</figure>
+<div data-react-component="RebaseDiagram"></div>
 
 ### What to practice
 
 Create a branch, make a change, open a PR, merge it, then update `main` locally. Then deliberately create and resolve a merge conflict.
+
+### Quizzes
+
+<div data-react-component="QuizButtons" data-props='{"quizzes":["lab03"]}'></div>
 
 ---
 
@@ -278,6 +267,10 @@ A teammate runs `docker compose down` and loses the database’s test data.
 
 Read a Dockerfile and a `docker-compose.yml` and explain every line. Be able to say which services need a volume and which need a bind mount.
 
+### Quizzes
+
+<div data-react-component="QuizButtons" data-props='{"quizzes":["lab04"]}'></div>
+
 ---
 
 {% collapsible closed %}
@@ -328,6 +321,10 @@ Your React app needs to display dates such as “December 8, 2026.” One teamma
 ### What to practice
 
 Create a new Poetry project and a new npm project from scratch. Add, remove, and re-add a dependency, and watch what changes in the manifest and lock file.
+
+### Quizzes
+
+<div data-react-component="QuizButtons" data-props='{"quizzes":["lab05"]}'></div>
 
 ---
 
@@ -381,6 +378,10 @@ You need to change a widely used function in a project without tests.
 
 Write a tiny function with unit tests in Python *and* JavaScript, then run the formatter and linter, and fix what they report.
 
+### Quizzes
+
+<div data-react-component="QuizButtons" data-props='{"quizzes":["lab06"]}'></div>
+
 ---
 
 {% collapsible closed %}
@@ -427,6 +428,10 @@ A single route function queries the database, filters results, and builds HTML. 
 ### What to practice
 
 Add a new field to the course search app and list the file(s) you touched in each part. Be able to defend each choice.
+
+### Quizzes
+
+<div data-react-component="QuizButtons" data-props='{"quizzes":["mvc"]}'></div>
 
 ---
 
@@ -527,6 +532,10 @@ A slow page runs one query to list films and then one more query per film to loa
 ### What to practice
 
 Redo the 9 SQL tasks and 7 ORM functions from Lab 8 with no notes, and use `show_sql_for_query` to compare your Python with the SQL it generates.
+
+### Quizzes
+
+<div data-react-component="QuizButtons" data-props='{"quizzes":["sql","orms"]}'></div>
 
 ---
 
@@ -649,6 +658,10 @@ A course scheduling app exposes a collection at `/classes` and an individual cla
 
 In the browser’s Network panel, inspect one successful request and one failed request. Identify each request’s method and URL, its response status, and whether it has a response body.
 
+### Quizzes
+
+<div data-react-component="QuizButtons" data-props='{"quizzes":["rest-methods"]}'></div>
+
 ---
 
 {% collapsible closed %}
@@ -712,6 +725,10 @@ You have a `people` array and want to show one card per person, with a **Like** 
 ### What to practice
 
 Without looking, build a component that renders a list from an array and has a button that changes state.
+
+### Quizzes
+
+<div data-react-component="QuizButtons" data-props='{"quizzes":["lab09","javascript-practice"]}'></div>
 
 ---
 
@@ -782,4 +799,8 @@ Your search page freezes on load, and the browser’s network panel shows hundre
 ### What to practice
 
 Rebuild the Spotify search from a blank Vite project, from the Form to the fetch to the Carousel. Then practice explaining it using only the words *event*, *fetch*, *state*, and *render*.
+
+### Quizzes
+
+<div data-react-component="QuizButtons" data-props='{"quizzes":["fetch-in-react","component-libraries"]}'></div>
 

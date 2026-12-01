@@ -1,4 +1,6 @@
-import { getPostData, getQuizData } from '@/lib/markdown';
+import { getPostData, getQuizData, getQuizCheatsheet } from '@/lib/markdown';
+import { extractQuizSlugs } from '@/lib/embeds';
+import type { EmbeddedQuiz } from '@/components/embeds/EmbedContext';
 import { generateStaticParamsForContentType, validatePostForRender } from '@/lib/static-params';
 import PageHeader from '@/components/PageHeader';
 import MarkdownContent from '@/components/MarkdownContent';
@@ -47,6 +49,19 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
     const isStyleGuideDemo = slug === 'style-guide-demo';
     const isFinalStudyGuide = slug === 'final-study-guide';
     const quizData = getQuizData(slug);
+
+    // Quizzes that this page's markdown opens inline (QuizButtons placeholders)
+    const embeddedQuizzes: Record<string, EmbeddedQuiz> = {};
+    for (const quizSlug of extractQuizSlugs(postData.content)) {
+      const embedded = getQuizData(quizSlug);
+      if (embedded && embedded.draft !== 1) {
+        embeddedQuizzes[quizSlug] = {
+          slug: quizSlug,
+          quizData: embedded,
+          cheatsheetContent: getQuizCheatsheet(embedded, quizSlug),
+        };
+      }
+    }
     
     return (
       <ContentLayout
@@ -65,6 +80,7 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
         {isStyleGuideDemo && <StyleGuideStyles />}
         <MarkdownContent
           content={postData.content}
+          quizzes={embeddedQuizzes}
           className={isFinalStudyGuide ? 'activity-content final-study-guide' : 'activity-content'}
         />
         {quizData && quizData.draft !== 1 && (

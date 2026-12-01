@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
+import QuickLinksBoxes, { QuickLinkItem } from './QuickLinksBoxes';
 
 interface ResourcePage {
   slug: string;
@@ -15,9 +16,10 @@ interface ResourcePage {
 
 interface ResourcesNavProps {
   resourcePages: ResourcePage[];
+  quickLinks?: QuickLinkItem[];
 }
 
-export default function ResourcesNav({ resourcePages }: ResourcesNavProps) {
+export default function ResourcesNav({ resourcePages, quickLinks = [] }: ResourcesNavProps) {
   const [navOpen, setNavOpen] = useState(false);
   const pathname = usePathname();
   
@@ -93,6 +95,7 @@ export default function ResourcesNav({ resourcePages }: ResourcesNavProps) {
         </button>
         {navOpen && (
           <div className="mb-6">
+            <QuickLinksBoxes links={quickLinks} />
             <nav className="resources-nav w-full bg-white dark:bg-gray-900">
               {renderNavigation()}
             </nav>
@@ -101,6 +104,7 @@ export default function ResourcesNav({ resourcePages }: ResourcesNavProps) {
       </div>
       
       {/* Desktop: Sidebar navigation */}
+      <QuickLinksBoxes links={quickLinks} className="hidden lg:block px-4 pt-4" />
       <h2 className="hidden md:flex !text-xl !font-normal !m-0 px-8 py-6 bg-gray-100 dark:bg-gray-800">Resource Pages</h2>
       <nav className="resources-nav hidden lg:block w-full px-4 py-2">
         {renderNavigation()}
