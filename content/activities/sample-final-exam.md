@@ -14,23 +14,24 @@ date: 2026-11-23
 
 <!-- .extra-list-spacing -->
 
-1. **A teammate needs to find every reference to the term "TODO" in the project and share a way for others to repeat the search.**
+1. **Search a project’s codebase for the text `TODO`. Assume your terminal is open at the root of the project.**
 
    <!-- .list-spaced -->
 
-   - What makes a shell command useful for a task several teammates need to repeat?
-   - Starting at the project root, write a command that searches for `TODO` in files under the current directory. Explain what the command searches and how a teammate could reuse it.
+   - Write a shell command that searches file contents in the project root and its subdirectories for `TODO`.
+   - Explain what the command searches, where a teammate should run the command, and why sharing the command makes the search easier to repeat.
 
    Review these concepts in [Command line and editor, Lab 1](/assignments/lab01).
 
-2. **In Project 1, you’re assigned an issue to add an optional `room_number` property to the `Course` model. Courses with a room number should show it in the search results, and courses without one should show “Room TBD.” Explain how you’d take the issue from assignment to review.**
+2. **In Project 1, you’re assigned an issue to add an optional `room_number` property to the `Course` model. Each search result should display the course’s room number when available. If the course has no room number, display “Room TBD.” Describe how you would start, implement, and verify the change.**
 
    <!-- .list-spaced -->
 
-   - How would you start work on this issue in Git? Explain why you’d use a branch dedicated to it.
-   - Where in the app would you store the room number, and where would you decide to display “Room TBD”? Explain why those responsibilities belong there.
-   - What two examples would you put in your pull request description to help a reviewer verify the change? Give the expected display for each. If known room numbers always show “Room TBD,” where would you look first and why?
-   - Another pull request merges into `main` before yours is approved. How would you bring that change into your branch, and what would you verify before merging?
+   - What Git steps would you take before editing the code? Explain why you would create a branch for the room-number change.
+   - Identify the part of the app that should store the room number and the part that should decide what text to show in the search results. Explain why each responsibility belongs in the part you chose.
+   - Give two examples for your pull request description. Use a course with a room number and a course without a room number. For each course, write what the reviewer should see in the search results.
+   - Suppose the search results show “Room TBD” for a course that has a room number. What would you inspect first to find the cause, and why?
+   - Another pull request merges into `main` before yours is approved. Explain how you would update your branch with the latest changes from `main`. What would you check before merging your pull request?
 
    Review these concepts in [Git and GitHub, Lab 2](/assignments/lab02), [Lab 3](/assignments/lab03), and [Project 1](/assignments/project01).
 
@@ -38,7 +39,7 @@ date: 2026-11-23
 
    <!-- .list-spaced -->
 
-   - Sketch the browser and the three containers. Draw arrows showing who talks to whom when the page first loads and when the user searches.
+   - Sketch the browser and the three containers. Draw and label arrows to show which parts communicate during the initial page load and which parts communicate during a search.
    - Once the page loads, where does the React code run? Which part of the app talks to PostgreSQL?
    - How does Compose let the back end reach the database in a separate container? Explain what the shared network provides in your own words.
 
@@ -55,12 +56,13 @@ date: 2026-11-23
 
    Review these concepts in [Package Managers, Lab 5](/assignments/lab05).
 
-5. **A change to a shared Project 2 function breaks an important behavior. The team discovers the problem after merging the pull request.**
+5. **Suppose a shared function in Project 2 filters a list of todos. When a user selects “Incomplete,” the function should return only incomplete todos. After merging a pull request, the team discovers that the function also returns completed todos.**
 
    <!-- .list-spaced -->
 
-   - Why run tests and linters on pull requests? Give an example of a problem each check can catch.
-   - Describe a regression test for a behavior the function should preserve. Explain when the CI workflow should run and what the team should do if that check fails.
+   - Describe how a test could have caught this bug before the pull request was merged. Give an example list of todos, name the filter you would select, and state which todos the function should return. You can answer in words.
+   - Give one example of a problem a linter could catch in this function. Explain why the team should run both tests and a linter on pull requests.
+   - When should CI run the tests and linter? If the test you described fails on a pull request, what should the team do before merging?
 
    Review these concepts in [Testing, static analysis, and CI, Lab 6](/assignments/lab06).
 
@@ -87,24 +89,28 @@ date: 2026-11-23
    SQLAlchemy ORM, using the `Film` model mapped to the `film` table and an async session
 
    ```python
-   stmt = select(Film).where(Film.rating == "PG")
-   films = (await session.scalars(stmt)).all()
+   async def get_pg_films(session):
+       stmt = select(Film).where(Film.rating == "PG")
+       result = await session.scalars(stmt)
+       return result.all()
    ```
 
    <!-- .list-spaced -->
 
    - In your own words, what are both examples asking the database to find?
-   - With the ORM, Python gets `Film` objects. How might it use one of those objects to display a film’s title?
+   - With the ORM, Python gets `Film` objects. How would you read the title from a `Film` object so the app can display the title?
    - Why might a Python developer use an ORM? Give one reason they might still want to read or write SQL directly.
 
    Review these concepts in [SQL and ORMs, Lab 8](/assignments/lab08).
 
-8. **A route needs two API results. One usually takes two seconds and the other takes one second.**
+8. **To respond to a client, a route must send two separate API requests and wait for both responses. Request A usually takes two seconds. Request B usually takes one second.**
 
    <!-- .list-spaced -->
 
-   - When is it useful to run these requests concurrently? What dependency between the requests would require sequential execution?
-   - Compare the expected total time and completion order when the route awaits each request before starting the next versus when it starts both concurrently and waits for both results. You can describe the scheduling in words.
+   - When is it useful to run these requests concurrently? When would it make sense for these requests to run sequentially?
+   - For each schedule, estimate when both results will be ready and say which request you expect to finish first. You can answer in words.
+     - Start request A, wait for its result, then start request B.
+     - Start both requests at the same time and wait for both results.
 
    Review these concepts in [Concurrency, AsyncIO activity](/activities/asyncio) and [Lab 8](/assignments/lab08).
 
@@ -117,7 +123,7 @@ date: 2026-11-23
 
    Review these concepts in [React components and state, Lab 9](/assignments/lab09).
 
-10. **Your Project 2 page displays items from an API. The Add item form saves a new item successfully, but it does not appear in the list until the user reloads the page.**
+10. **Your Project 2 page displays items from an API. The Add item form saves a new item successfully. The new item does not appear in the list until the user reloads the page.**
 
     <!-- .list-spaced -->
 
@@ -131,11 +137,11 @@ date: 2026-11-23
     <!-- .list-spaced -->
 
     - If `main` is an ancestor of your branch, what happens when Git fast-forwards `main`?
-    - If the branches have diverged, how would a merge and a rebase each combine the work? Why does it matter whether your branch is shared?
+    - If the branches have diverged, describe what happens to the commits when you merge `main` into your branch and when you rebase your branch onto `main`. How could rebasing affect teammates who use your branch?
 
-    Review these concepts in [Git, Lab 3](/assignments/lab03).
+    Review these concepts in [Git, Lab 3](/assignments/lab03) and see the [Git workflow diagrams in the Final Exam Study Guide](/activities/final-study-guide#git-workflows).
 
-12. **What is a database join, and how would you use one to show the name and location of each class?**
+12. **Consider the following representation of the UNCA class schedule.**
 
     ```text
     +------------------+       +------------------+
@@ -149,44 +155,48 @@ date: 2026-11-23
 
     <!-- .list-spaced -->
 
-    - Explain how the two tables are related and which columns your query would match.
-    - Write a query that returns the class name and location name for each class with a matching location.
+    - What is a database join?
+    - How are the `classes` and `locations` tables related? Which column from each table would you match in a join?
+    - Write a SQL query that returns the class name and location name for each class that has a matching location.
 
     Review these concepts in [SQL, Lab 8](/assignments/lab08).
 
-13. **A single server runs a web API and a PostgreSQL database. Explain how both services can stay available to clients on the same machine.**
+13. **A web API and a PostgreSQL database run on the same machine. The API listens on port 8000, and PostgreSQL listens on port 5432. A browser sends a request to the API. To answer the request, the API queries PostgreSQL.**
 
     <!-- .list-spaced -->
 
-    - What does it mean for a process to listen for requests? Who is the client when the browser calls the API? Who is the client when the API queries PostgreSQL?
-    - Suppose the API listens on port 8000 and PostgreSQL listens on port 5432. How does each client reach the service it needs, even though both services are on the same machine?
+    - What does it mean for a process to listen on a port?
+    - For each connection below, identify the client, the service receiving the request, and the destination port.
+      - The browser sends a request to the API.
+      - The API sends a query to PostgreSQL.
+    - How do the two port numbers allow clients to reach different services on the same machine?
 
     Review these concepts in [Docker and Compose, Lab 4](/assignments/lab04).
 
-14. **Choose HTTP methods for reading and creating resources.**
+14. **A bookstore API uses the path `/books` to list books and add new books to its catalog.**
 
     <!-- .list-spaced -->
 
-    - Which method would you use to list all classes at `/classes`? Why?
-    - Which method would you use to create a new class at the same URL? Where would you send its name?
+    - Which HTTP method would you use to list all books at `/books`? Why?
+    - Which HTTP method would you use to add a new book at `/books`? Where in the request would you send the book’s title?
 
     Review these concepts in [REST and HTTP, Lab 10](/assignments/lab10).
 
-15. **Explain how PUT and PATCH differ when editing a class.**
+15. **Explain how PUT and PATCH differ when editing a book at `/books/42`. Assume each book has two editable fields, `title` and `author`.**
 
     <!-- .list-spaced -->
 
-    - Which method would you use to change only the class’s location? What would you put in the request body?
-    - Which method would you use to replace the class’s full representation? What would the request body contain in that case?
+    - Which method would you use to change only the book’s title? Which fields would you send in the request body?
+    - Which method would you use to replace the entire book record? Which fields would you send in the request body?
 
     Review these concepts in [REST and HTTP, Lab 10](/assignments/lab10).
 
-16. **Explain how a client would remove a class through a REST API.**
+16. **Explain how a client would remove a book from the bookstore catalog through the API.**
 
     <!-- .list-spaced -->
 
-    - Which method and URL would you use to remove class 42?
-    - The server responds with `204 No Content`. What does that tell the client about the deletion? Should it try to read a JSON response body?
+    - The book collection is at `/books`. Write the HTTP method and path for deleting the book with ID 42.
+    - The server responds with `204 No Content`. What does that tell the client about the deletion? Should the client try to read a JSON response body?
 
     Review these concepts in [REST and HTTP, Lab 10](/assignments/lab10).
 
@@ -194,8 +204,8 @@ date: 2026-11-23
 
     <!-- .list-spaced -->
 
-    - After submitting a new class, the browser receives either `201 Created` or `500 Internal Server Error`. What should the app show the user in each case? In which case should it add the class to the displayed list?
-    - A student opens a saved link to a class and gets `404 Not Found`. What does that response tell the app, and what could the app show the student?
+    - After a user submits a form to add a book, the browser receives either `201 Created` or `500 Internal Server Error`. What should the app show the user in each case? Which status code tells the app to add the book to the displayed list?
+    - A user opens a saved link to a book and gets `404 Not Found`. What does that response tell the app, and what could the app show the user?
 
     Review these concepts in [REST and HTTP, Lab 10](/assignments/lab10).
 
@@ -204,11 +214,13 @@ date: 2026-11-23
     <!-- .list-spaced -->
 
     - What can the browser do while it waits for the server to respond?
-    - Sketch how you would fetch JSON and update React state after the response arrives. When would you show an error?
+    - Describe the steps for requesting data, reading the JSON response, and updating React state. Explain when the app should show an error.
 
     Review these concepts in [External data, Lab 10](/assignments/lab10).
 
-19. **This React component uses `map` to display a list of names. Explain what happens when the component renders.**
+19. **Read the React component below. The component displays names in a bulleted list.**
+
+    In the code, `<ul>` marks the whole bulleted list and `<li>` marks one item in the list.
 
     ```jsx
     function PeopleList() {
@@ -231,10 +243,10 @@ date: 2026-11-23
 
     <!-- .list-spaced -->
 
-    - What type of argument is passed to `map` in this example?
-    - How does `map` use this argument?
-    - What does `map` return in this example?
-    - When updating a list in React state, why do developers usually create a new array instead of modifying the existing one?
+    - In `people.map(renderPerson)`, which function does `map` call for each person?
+    - Look at the first person in `people`. What name does `renderPerson` put inside the list item for that person?
+    - After `map` processes both people, what names appear in the browser, and in what order? Write the names as the user would see them.
+    - Now suppose the `people` array is stored in React state. If you want to add a person, why should you give React a new array containing the added person?
 
     Review these concepts in [React and JavaScript, Lab 9](/assignments/lab09).
 
@@ -257,7 +269,7 @@ date: 2026-11-23
 
     Review these concepts in [Project 2 Cloud Deployment](/assignments/project02-11-railway).
 
-22. **Your app works locally. On Railway, the page loads, but its browser code still tries to fetch `http://localhost:8000/api/todos`. In the production build, Project 2 uses `/api/todos` instead. Explain why that works.**
+22. **Your app works locally. On Railway, the page loads, but its browser code still tries to fetch `http://localhost:8000/api/todos`. Project 2’s production build uses `/api/todos` as the request URL. Explain why that URL reaches the deployed API.**
 
     <!-- .list-spaced -->
 
@@ -271,8 +283,8 @@ date: 2026-11-23
     <!-- .list-spaced -->
 
     - Why can the page load even when the app cannot reach PostgreSQL?
-    - What should `DATABASE_URL` point to in production? Why put it in the service’s environment instead of committing it to GitHub?
-    - After making a fix, what would you do in the deployed app to check that it can read and save data?
+    - What should `DATABASE_URL` point to in production? Why set `DATABASE_URL` in the web service’s environment? What could happen if you committed the database URL to GitHub?
+    - After making a fix, what steps would you take in the deployed app to verify that the app can save a todo and read the saved todo back?
 
     Review these concepts in [Project 2 Cloud Deployment](/assignments/project02-11-railway).
 
@@ -297,7 +309,7 @@ Use these points to check your reasoning. A different approach can earn full cre
 2. **Git and GitHub.** Start an issue branch from the latest `main` so the pull request stays focused on the room change. Store an optional room number in `Course`, with a default that lets existing courses omit it, and put the “Room TBD” fallback where the app formats the search results. Show that a course with room `204` displays `204` and a course without a room displays “Room TBD.” If both show the fallback, inspect the `Course` object for the known-room case. If the value is missing there, check where the model is populated. If it is present, check how the results read or format it. Pull the latest `main`, rebase the issue branch onto it, and resolve any conflicts. Update the remote branch with `git push --force-with-lease` if rebasing rewrote commits already pushed. Rerun the room checks and confirm the pull request checks and review requirements are satisfied before merging.
 3. **Docker and Compose.** The browser loads the React code from the front-end dev server. React runs in the browser and sends an HTTP request to FastAPI when the user searches. FastAPI queries PostgreSQL and sends the results back to the browser. Compose puts the services on a shared network so the back end can reach the database by its service name. The browser reaches the front end and API through ports published on the laptop.
 4. **Package managers.** **Why:** The lock file records exact resolved versions, including transitive dependencies. **How:** For npm, commit `package.json` and `package-lock.json` and install with `npm ci`. For Poetry, commit `pyproject.toml` and `poetry.lock` and install with `poetry install`.
-5. **Quality and CI.** **Why:** A test can catch a changed return value for a known input, and a linter can catch something like an undefined name. Pull-request checks surface both before merge. **How:** Write a test that supplies a representative input and asserts the behavior that should stay the same. Run the workflow on pull requests. Investigate the failure and get the check passing before merging.
+5. **Testing, linting, and CI.** Give the function a completed todo called “Submit assignment” and an incomplete todo called “Read Lab 6.” Select “Incomplete” and check that the function returns only “Read Lab 6.” The test fails if the result also includes “Submit assignment.” A linter can flag an undefined variable in the function. Running both checks helps the team catch incorrect behavior and code issues before merging. CI should run the tests and linter when a pull request is opened and whenever new commits are pushed to it. If the test fails, investigate the failure, fix the bug, and verify that the checks pass before merging.
 6. **GET routes and query parameters.** One request is `GET /courses?title=programming&instructor=Walter`. The path is `/courses`. The query parameters are `title` and `instructor`. FastAPI reads the values into optional route parameters. Query PostgreSQL using only the supplied filters. When both are present, keep courses that match both. Return the matching courses. GET fits because the search retrieves information without changing course records.
 7. **SQL and ORMs.** Both examples find films rated PG. The ORM turns the Python query into SQL and turns the results into `Film` objects. Python can then read a title with `film.title`. Developers use an ORM so they can work with familiar Python objects and let the ORM handle routine database operations. Reading the SQL can help them see what the database is being asked to do when a query is slow or gives unexpected results.
 
@@ -314,12 +326,12 @@ Use these points to check your reasoning. A different approach can earn full cre
     ```
 
 13. **Ports, processes, and services.** A process is a running program. A service is a capability that one or more processes provide to clients. A listening process waits for requests at a network endpoint and responds as requests arrive. The browser is the API’s client, and the API is PostgreSQL’s client when it queries the database. The server address identifies the machine, and the port directs the connection to the process listening there. In this example, the browser connects to the API on port 8000, and the API connects to PostgreSQL on port 5432.
-14. **GET and POST.** Use `GET /classes` to read the collection. Use `POST /classes` with a JSON body containing the name to create a class.
-15. **PATCH and PUT.** Use `PATCH /classes/42` with the location field to change only that field. Use `PUT /classes/42` with the complete class representation to replace it.
-16. **DELETE.** Use `DELETE /classes/42`. `204 No Content` tells the client the deletion succeeded and there is no response body to parse.
-17. **Status codes.** For `201 Created`, confirm the save and update the list. For `500 Internal Server Error`, explain that the app could not confirm the save, keep the entered values, and avoid showing the class as saved. For `404 Not Found`, explain that the requested class could not be found and offer a link back to the class list.
+14. **GET and POST.** Use `GET /books` to retrieve the list of books. Use `POST /books` with a JSON request body containing the book’s title to add a book to the catalog.
+15. **PATCH and PUT.** Use `PATCH /books/42` with the new `title` to change only the title. Use `PUT /books/42` with both `title` and `author` to replace the book record, even if the author stays the same.
+16. **DELETE.** Use `DELETE /books/42`. `204 No Content` tells the client the deletion succeeded and there is no response body to parse.
+17. **Status codes.** For `201 Created`, confirm the save and add the book to the displayed list. For `500 Internal Server Error`, explain that the app could not confirm the save, keep the entered values, and avoid showing the book as saved. For `404 Not Found`, tell the user that the requested book could not be found and offer a link back to the catalog.
 18. **Asynchronous fetch.** Waiting for the network can overlap with rendering and handling input. In an async handler, await `fetch(url)`, check `response.ok`, then await `response.json()` and pass the data to the state setter. Show an error if the request fails, the response status indicates failure, or the body cannot be parsed.
-19. **Functional transformation and immutability.** The argument is a function called `renderPerson`. `map` calls it once for each person, passing that person to the function. It returns a new array containing the list items for Maya and Luis in order. When updating React state, creating a new array preserves the previous state and gives React a new value to detect and render. Changing the existing array and passing it back can leave the display unchanged because React sees the same array reference.
+19. **Displaying a list in React.** `map` calls `renderPerson` once for each person. For the first person, `renderPerson` creates a list item containing Maya. The browser shows two bullets, Maya first and Luis second. If the list is stored in state, giving React a new array lets React detect the change and display the added person.
 20. **Side effects.** Logging and sending data to an API both affect something outside the function’s return value. Returning `price * 1.1` only calculates a result. Separating the calculation makes it easy to test and reuse without repeating the logging or network request.
 21. **Production image.** A bundler follows imports and packages the app’s code and dependencies into files the browser can load. Vite handles this during the production build, which produces static HTML, CSS, and JavaScript. FastAPI serves those files from the production app container and handles API requests. The React code runs in the browser after the files load. PostgreSQL runs as a separate Railway service.
 22. **Production API requests.** In a visitor’s browser, `localhost` means the visitor’s own machine. A request to `/api/todos` goes to the same origin as the page, using its scheme, host, and port. FastAPI serves the page and handles API requests on that origin.

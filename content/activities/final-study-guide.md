@@ -201,6 +201,8 @@ Two teammates edited the same line of `README.md` on separate branches. The seco
 - `git diff` shows unstaged changes. `git diff --staged` shows what is staged and will be in the next commit.
 </details>
 
+<div id="git-workflows"></div>
+
 ### Visualizing fast-forward, merge commit, and rebase
 
 <div data-react-component="FastForwardDiagram"></div>
